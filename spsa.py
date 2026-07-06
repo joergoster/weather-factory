@@ -89,7 +89,7 @@ class SpsaTuner:
 
         gradient = self.gradient(uci_params_a, uci_params_b)
 
-        for param, delta, param in zip(self.uci_params, self.delta, self.uci_params):
+        for param, delta in zip(self.uci_params, self.delta):
             param_grad = gradient / (delta * c_t)
             param.update(-param_grad * a_t * param.step)
 
